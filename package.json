@@ -1,0 +1,11 @@
+{
+  "name": "ikavila_portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio site (frontend + express contact server)",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  }
+}
+

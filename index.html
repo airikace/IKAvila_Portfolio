@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="theme-color" content="#0b1220" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Site brand">Irish Kim Avila</div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home" data-section="home">Home</a></li>
+          <li><a class="nav-link" href="#about" data-section="about">About</a></li>
+          <li><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Building an accessible, and modern web experiences.</h1>
+          <p class="lead">
+            I’m <strong>Irish Kim Avila </strong> — a developer driven by the intersection of design and logic. Code that performs. Design that captivates.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">View projects</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Highlights">
+          <img
+            src="/assets/Creative Shot.png"
+            alt="Creative Shot"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>About</h2>
+          <p>Short, credible, and skimmable.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>What I do</h3>
+            <ul class="checklist">
+              <li>Front-end engineering with accessible UI patterns</li>
+              <li>Back-end APIs with clean, testable logic</li>
+              <li>Digital Illustrating</li>
+              <li>Performance improvements that users feel</li>
+              <li>Analyzing data that helps decision-making based on evidences</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Tech</h3>
+            <div class="pill-wrap" role="list" aria-label="Technologies">
+              <span class="pill" role="listitem">C++</span>
+              <span class="pill" role="listitem">Java</span>
+              <span class="pill" role="listitem">HTML/CSS</span>  
+              <span class="pill" role="listitem">JavaScript</span>
+              <span class="pill" role="listitem">PhP</span>
+              <span class="pill" role="listitem">SQL</span>
+              <span class="pill" role="listitem">MongoDB</span>
+              <span class="pill" role="listitem">Express.js</span>
+              <span class="pill" role="listitem">React.js</span>
+              <span class="pill" role="listitem">Node.js</span>
+              <span class="pill" role="listitem">Nodemailer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p>Filter and explore featured work.</p>
+        </div>
+
+        <div class="projects-toolbar" role="region" aria-label="Projects filters">
+          <div class="segmented" role="tablist" aria-label="Project categories">
+            <button class="seg-btn is-active" type="button" data-category="all" role="tab" aria-selected="true">All</button>
+            <button class="seg-btn" type="button" data-category="Web" role="tab" aria-selected="false">Web</button>
+            <button class="seg-btn" type="button" data-category="Apps" role="tab" aria-selected="false">Apps</button>
+            <button class="seg-btn" type="button" data-category="Tools" role="tab" aria-selected="false">Tools</button>
+          </div>
+          <label class="search">
+            <span class="search-label">Search</span>
+            <input id="projectSearch" type="search" placeholder="Type a keyword…" autocomplete="off" />
+          </label>
+        </div>
+
+        <div id="projectGrid" class="project-grid" aria-live="polite"></div>
+
+        <div class="empty" id="projectEmpty" hidden>
+          No projects match your search.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact Me</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Send a message</h3>
+            <form id="contactForm" class="form" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required minlength="2" placeholder="Your name" />
+                <div class="field-error" data-for="name"></div>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com" />
+                <div class="field-error" data-for="email"></div>
+              </div>
+
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="What’s this about?" />
+                <div class="field-error" data-for="subject"></div>
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me a bit…"></textarea>
+                <div class="field-error" data-for="message"></div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn" type="submit" id="submitBtn">Send message</button>
+                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+              </div>
+
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Social media</h3>
+            <p class="muted">Find me here:</p>
+            <div class="social-links" aria-label="Social media links">
+              <a class="small-link" href="https://www.facebook.com/airikaceee" target="_blank" rel="noreferrer">Facebook</a>
+              <a class="small-link" href="https://www.instagram.com/ayreekace?igsh=Nm9zaDVpdXRnNml1" target="_blank" rel="noreferrer">Instagram</a>
+              <a class="small-link" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+            <div class="divider"></div>
+            <h3>Availability</h3>
+            <p class="muted">Open to freelance and full-time opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="muted">© <span id="year"></span> ikavila. All rights reserved.</div>
+      <div class="footer-links">
+        <a class="footer-link" href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script id="portfolio-contact-email" type="application/json">null</script>
+  <script src="./src/app.js" type="module"></script>
+</body>
+</html>
+
+
